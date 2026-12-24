@@ -1296,6 +1296,15 @@ function simulate(h, partial = false) {
       }
     }
   }
+  // アクションが入っていなくても、カードが入っているストリートは表示する（ボードだけ先に入れた場合など）
+  const finished = ev.length && (ev[ev.length - 1].net || ev[ev.length - 1].kind === 'end');
+  if (!finished && live.length >= 2) {
+    for (let k = SI(street) + 1; k < 4; k++) {
+      const st = STREET_KEYS[k];
+      if (h.board.slice(0, BOARD_N[st]).some(c => c == null)) break;
+      street = st; snap('deal', { text: '' });
+    }
+  }
   return { ev, stack, folded, street };
 }
 
