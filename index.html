@@ -14,14 +14,15 @@
   /* ===== テーマ：ハイローラー大会風（ブラック × ゴールド） ===== */
   :root {
     --bg: #07080b; --panel: #111318; --panel2: #0c0d11;
-    --text: #ede7d7; --muted: #9b9482; --accent: #d4af62; --gold2: #f3dc9a; --gold3: #9c7a3a;
+    --text: #ede7d7; --muted: #b4ac98; --accent: #d4af62; --gold2: #f3dc9a; --gold3: #9c7a3a;
     --border: #26262c; --line: rgba(212,175,98,.24);
     --felt: #13355c; --felt2: #081a31;
-    --serif: "Cormorant Garamond", "Playfair Display", "Didot", "Bodoni MT", "Times New Roman", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    --display: "Cormorant Garamond", "Playfair Display", "Didot", "Bodoni MT", "Times New Roman", serif;
+    --serif: "Meiryo UI", Meiryo, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif; --ui: "Meiryo UI", Meiryo, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif; color: var(--text);
+  body { margin: 0; font-family: var(--ui); font-size: 15px; line-height: 1.5; color: var(--text);
          background: radial-gradient(1100px 520px at 50% -8%, rgba(212,175,98,.13), transparent 62%),
                      radial-gradient(800px 600px at 100% 100%, rgba(30,60,110,.12), transparent 60%), var(--bg);
          min-height: 100vh; }
@@ -31,7 +32,7 @@
   /* ヘッダー */
   .hero { text-align: center; padding: 18px 0 22px; position: relative; }
   .hero .eyebrow { font-size: 11px; letter-spacing: .42em; color: var(--accent); text-transform: uppercase; }
-  .hero h1 { font-family: var(--serif); font-weight: 600; font-size: 38px; letter-spacing: .06em; margin: 6px 0 4px; line-height: 1.1;
+  .hero h1 { font-family: var(--display); font-weight: 600; font-size: 38px; letter-spacing: .06em; margin: 6px 0 4px; line-height: 1.1;
              background: linear-gradient(180deg, #fff3cf 0%, #e7c77c 45%, #b38b43 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero .subt { font-size: 12px; color: var(--muted); letter-spacing: .2em; }
   .hero .rule { display: flex; align-items: center; gap: 12px; justify-content: center; margin-top: 12px; color: var(--accent); font-size: 12px; letter-spacing: .3em; }
@@ -124,7 +125,7 @@
   /* アクション入力 */
   .act-street { border-top: 1px solid #22232a; padding: 10px 0 4px; }
   .act-street h3 { font-size: 13px; margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: var(--serif); letter-spacing: .06em; color: var(--gold2); }
-  .act-street h3 small { color: var(--muted); font-weight: 400; font-size: 12px; font-family: "Segoe UI", "Hiragino Sans", sans-serif; letter-spacing: 0; }
+  .act-street h3 small { color: var(--muted); font-weight: 400; font-size: 12px; font-family: var(--ui); letter-spacing: 0; }
   .act-row { background: #0d0e12; border: 1px solid #24242a; border-left: 2px solid var(--gold3); border-radius: 8px; padding: 6px; margin-bottom: 6px; }
   .act-row .row { gap: 6px; }
   .act-row input.note { width: 100%; margin-top: 5px; font-family: inherit; }
@@ -193,7 +194,7 @@
   .tablebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; margin-bottom: 6px;
               border: 1px solid rgba(212,175,98,.3); border-radius: 10px; background: rgba(212,175,98,.05); }
   .tablebar b { font-family: var(--serif); font-size: 22px; color: var(--gold2); margin-right: 4px; }
-  .pname small { display: block; font-family: "Segoe UI", sans-serif; font-size: 9px; letter-spacing: .1em; color: #8fc3e8; }
+  .pname small { display: block; font-family: var(--ui); font-size: 9px; letter-spacing: .1em; color: #8fc3e8; }
   .modal { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.74); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
            display: flex; align-items: center; justify-content: center; padding: 14px; }
   .modal[hidden] { display: none; }
@@ -258,8 +259,86 @@
   mark { background: rgba(243,220,154,.28); color: inherit; border-radius: 3px; padding: 0 1px; }
   .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 30px 10px; line-height: 1.8; }
 
+  /* ===== ハンドヒストリー入力（見やすく・押しやすく） ===== */
+  body[data-mode="hh"] #boardSec { display: none; }
+  .player.hhp { grid-template-columns: 50px auto 1fr 34px; padding: 9px 0; gap: 10px; }
+  .hhp.folded { opacity: .42; }
+  .hhp .pname { font-size: 15px; line-height: 1.1; }
+  .hhp .info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .hhp .info .row { gap: 4px; flex-wrap: nowrap; }
+  .hhp .info input.stack { width: 62px; }
+  .hhp .eqline { margin: 0; gap: 6px; }
+  .hhp .eq { font-size: 19px; }
+  .hhp .wt { display: none; }
+  .hhp .more { padding: 4px 0; width: 32px; font-size: 16px; }
+  .hhp .detail { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+                 background: #0b0c10; border: 1px solid #25252b; border-radius: 10px; padding: 8px; }
+  .gameseg { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid #3a3528; border-radius: 10px; overflow: hidden; }
+  .gameseg button { border: none; border-radius: 0; padding: 8px 14px; font-weight: 700; background: #111216; color: var(--muted); }
+  .gameseg button small { display: block; font-weight: 400; font-size: 10px; letter-spacing: .04em; margin-top: 1px; }
+  .gameseg button.on { background: linear-gradient(180deg, #f0d48a, #c99d4d); color: #1a1406; }
+  .gamebar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+  .bstrip { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; margin-bottom: 10px;
+            background: radial-gradient(ellipse at 50% 40%, var(--felt) 0%, var(--felt2) 100%); border: 1px solid rgba(212,175,98,.35); }
+  .bstrip .lb { font-size: 10px; letter-spacing: .2em; color: var(--gold2); margin-right: 4px; }
+  .bstrip .gap { width: 8px; }
+  .bstrip .card { width: 36px; height: 50px; font-size: 16px; } .bstrip .card .s { font-size: 14px; }
+  .bstrip .card.empty { font-size: 10px; }
+  /* タイムライン */
+  .tl-st { border-left: 2px solid var(--gold3); padding: 2px 0 8px 10px; margin-left: 2px; }
+  .tl-hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; margin-bottom: 6px; }
+  .tl-name { font-family: var(--serif); font-weight: 700; color: var(--gold2); letter-spacing: .14em; font-size: 13px; }
+  .tl-pot { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; }
+  .tl-acts { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ac { display: inline-flex; align-items: center; gap: 5px; border-radius: 16px; padding: 4px 10px; font-size: 13px; line-height: 1.3;
+        border: 1px solid #34343c; background: #16171c; color: var(--text); white-space: nowrap; }
+  .ac b { font-size: 11px; letter-spacing: .04em; opacity: .85; }
+  .ac.ac-fold { color: #8a8678; border-color: #2a2a30; }
+  .ac.ac-check, .ac.ac-call { border-color: rgba(143,195,232,.5); color: #cfe6f7; }
+  .ac.ac-bet, .ac.ac-raise { border-color: rgba(243,220,154,.7); color: var(--gold2); background: rgba(212,175,98,.1); }
+  .ac.ac-allin { border-color: #d05a5a; color: #ffb3b3; background: rgba(208,90,90,.12); }
+  .ac.sel { box-shadow: 0 0 0 2px var(--gold2); }
+  .tl-res { font-size: 13px; padding: 6px 0 2px 12px; line-height: 1.8; }
+  .tl-note { font-size: 12px; color: #c9c0a8; padding: 2px 0 0 2px; }
+  .ed { background: #0b0c10; border: 1px solid rgba(212,175,98,.5); border-radius: 12px; padding: 10px; margin: 8px 0 4px; display: grid; gap: 8px; }
+  .ed .types { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ed .types button.on { background: linear-gradient(180deg, #f0d48a, #c99d4d); color: #1a1406; border-color: #e9cd84; font-weight: 700; }
+  /* 入力パッド */
+  .pad { margin-top: 10px; border: 1px solid rgba(212,175,98,.55); border-radius: 14px; padding: 12px;
+         background: linear-gradient(180deg, rgba(212,175,98,.09), rgba(0,0,0,.2)); box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+  .pad-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .pad-head .stn { font-size: 10px; letter-spacing: .25em; color: var(--accent); }
+  .pad-head .who { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--gold2); }
+  .pad-head .sub { font-size: 12px; }
+  .pad-seats { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pad-seats button { border-radius: 14px; padding: 3px 10px; font-size: 12px; }
+  .pad-seats button.on { border-color: var(--gold2); color: var(--gold2); box-shadow: 0 0 0 1px var(--gold2); }
+  .pad-main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pad-main button { padding: 13px 4px; font-size: 15px; font-weight: 700; border-radius: 10px; }
+  .pad-main button small { display: block; font-size: 11px; font-weight: 400; margin-top: 2px; opacity: .85; }
+  .pad-main .b-fold { background: linear-gradient(180deg, #24242a, #17171b); color: #b7b2a3; }
+  .pad-main .b-call { background: linear-gradient(180deg, #1c3550, #12253a); border-color: #3c6a96; color: #dcefff; }
+  .pad-main .b-allin { background: linear-gradient(180deg, #4a1c1f, #2e1113); border-color: #8a3a40; color: #ffd0d0; }
+  .pad-sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .pad-sizes button { padding: 9px 2px; font-size: 13px; font-weight: 700; color: var(--gold2); border-color: rgba(212,175,98,.5); }
+  .pad-sizes button small { display: block; font-size: 10px; color: var(--muted); font-weight: 400; }
+  .pad-custom { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+  .pad-custom input { flex: 1; width: auto !important; }
+  .pad-foot { display: flex; gap: 6px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+  .pad-foot input { flex: 1; min-width: 140px; width: auto !important; font-family: inherit !important; }
+  .pad-msg { font-size: 14px; color: var(--gold2); line-height: 1.6; }
+  .pad-msg .unit { display: block; }
+  /* 動画書き出し */
+  .vid-card { text-align: center; }
+  .vid-card canvas, .vid-card video { width: auto; max-width: 100%; max-height: 52vh; border-radius: 10px; border: 1px solid rgba(212,175,98,.4); background: #000; display: block; margin: 8px auto; }
+  .vid-card .progress { margin: 10px 0 4px; height: 5px; }
+  .vid-card .row { justify-content: center; margin-top: 10px; }
+
   /* ===== スマホ ===== */
   @media (max-width: 720px) {
+    .player.hhp { grid-template-columns: 44px auto 1fr 32px; gap: 7px; padding: 7px 0; }
+    .hhp .card { width: 36px; height: 50px; font-size: 16px; }
+    .pad-main button { padding: 14px 2px; }
     .app { padding: 10px 10px calc(var(--pickerH, 200px) + var(--tabH, 64px) + 16px); }
     body[data-mode="hist"] .app { padding-bottom: calc(var(--tabH, 64px) + 16px); }
     #pickerSec { bottom: var(--tabH, 64px) !important; padding-bottom: 8px !important; border-radius: 16px 16px 0 0; }
@@ -299,6 +378,59 @@
     .picker .card .s { font-size: 13px; margin-top: 1px; }
     .rp-felt::after { font-size: 11px; letter-spacing: .35em; }
   }
+
+  /* ===== 見やすさ調整（文字を大きく・コントラスト高め・飾りを控えめに） ===== */
+  h2 { font-size: 14px; letter-spacing: .06em; color: var(--gold2); margin-bottom: 10px; }
+  h2::before { width: 4px; height: 14px; border-radius: 2px; }
+  .hint, .sub, .unit, .made { font-size: 13px; }
+  .hero { padding: 8px 0 14px; }
+  .hero .rule { display: none; }
+  .hero h1 { font-size: 34px; }
+  .hero .subt { letter-spacing: .1em; font-size: 13px; }
+  section { padding: 16px; }
+  input[type=text], select, textarea { font-size: 15px; padding: 8px 10px; font-family: var(--ui); }
+  button { font-size: 14px; padding: 8px 14px; }
+  .mini { font-size: 13px; padding: 5px 10px; }
+  .pname, .eq, .tl-name, .pad-head .who, .memo-title, .tablebar b { letter-spacing: 0; }
+  .tl-name { font-size: 14px; }
+  .tl-hd { font-size: 13px; }
+  .ac { font-size: 14px; padding: 5px 11px; }
+  .ac b { font-size: 12px; }
+  .memo-sum { font-size: 14px; }
+  .memo-head { font-size: 12px; }
+  .tablebar { flex-wrap: wrap; }
+  .tablebar .tb-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .gameseg.sm button { padding: 6px 12px; font-size: 13px; }
+  /* ハンド一覧（1行で要点が分かる形） */
+  .hh-item { padding: 0; overflow: hidden; }
+  .hrow { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer; }
+  .hrow .hc { display: flex; gap: 3px; }
+  .hrow .hm { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .hrow .hm b { font-size: 15px; color: var(--gold2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hrow .hm span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hrow .hr { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .hrow .hr small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+  .hrow .hb { display: flex; gap: 2px; justify-content: flex-end; margin-top: 3px; }
+  .hh-item .hdet { padding: 0 14px 12px; border-top: 1px solid #23232a; }
+  .hh-item .hdet[hidden] { display: none; }
+  .hh-item .hdet .tl { margin-top: 10px; }
+  /* 音声・文章で入力 */
+  .voice { border: 1px dashed rgba(212,175,98,.5); border-radius: 12px; padding: 10px; margin-bottom: 12px; background: rgba(212,175,98,.04); }
+  .voice .vrow { display: flex; gap: 6px; align-items: stretch; }
+  .voice textarea { flex: 1; min-height: 46px; }
+  .voice .mic { width: 52px; font-size: 22px; padding: 0; border-radius: 12px; }
+  .voice .mic.rec { background: linear-gradient(180deg, #c0392b, #7d1d14); border-color: #ff7b6b; animation: recpulse 1.2s infinite; }
+  @keyframes recpulse { 50% { box-shadow: 0 0 0 6px rgba(255,90,70,.25); } }
+  .voice .vlog { font-size: 13px; margin-top: 6px; line-height: 1.6; max-height: 132px; overflow-y: auto; }
+  .voice .vlog .ng { color: #ffb0a0; }
+  @media (max-width: 720px) {
+    .hero { padding: 2px 0 8px; }
+    .hero .eyebrow { display: none; }
+    .hero h1 { font-size: 24px; margin: 2px 0; }
+    section { padding: 12px; }
+    input[type=text], select, textarea { font-size: 16px; }
+    .hrow { padding: 10px 12px; gap: 10px; }
+  }
 </style>
 </head>
 <body data-mode="eq">
@@ -310,24 +442,28 @@
     <div class="rule">♠ ♥ ♦ ♣</div>
   </header>
 
-  <section class="felt work-only">
+  <section class="felt work-only" id="boardSec">
     <h2>ボード</h2>
     <div class="board">
       <div class="street"><span>フロップ</span><div class="slots" id="flop"></div></div>
       <div class="street"><span>ターン</span><div class="slots" id="turn"></div></div>
       <div class="street"><span>リバー</span><div class="slots" id="river"></div></div>
-      <div class="street">
-        <span>テキスト入力（Enter）</span>
-        <div class="row"><input type="text" id="boardText" placeholder="例: Ah Kd 7c"><button id="clearBoard">ボードクリア</button></div>
-      </div>
+      <div class="street"><span>&nbsp;</span><button id="clearBoard">ボードクリア</button></div>
     </div>
   </section>
 
   <section class="work-only">
-    <h2>プレイヤー（ハンド未入力＝ランダム）</h2>
+    <h2><span class="eq-only">プレイヤー（ハンド未入力＝ランダム）</span><span class="hh-only">テーブル</span></h2>
     <div class="tablebar hh-only">
-      <span><b id="tableInfo">2人</b><span class="unit">テーブル</span></span>
-      <button id="openSetup" class="primary">♠ テーブル設定</button>
+      <div class="tb-l">
+        <span><b id="tableInfo">2人</b></span>
+        <div class="gameseg sm" id="mGame">
+          <button data-g="cash">キャッシュ</button>
+          <button data-g="mtt">トナメ</button>
+        </div>
+        <span class="row" id="mAnteBox" style="gap:4px"><span class="unit">アンティ</span><input type="text" id="mAnte" inputmode="decimal" class="stack" placeholder="1" style="width:52px"><span class="unit">bb</span></span>
+      </div>
+      <button id="openSetup" class="primary">♠ 新しいテーブル</button>
     </div>
     <div id="players"></div>
     <div class="row" style="margin-top:10px">
@@ -342,7 +478,7 @@
     <div class="hint">黄色枠のスロットにカードが入ります。入力済みのカードをクリックすると外せます（右クリックでも削除）。</div>
   </section>
 
-  <section class="work-only">
+  <section class="eq-only">
     <div id="status">-</div>
     <div class="progress"><div id="prog"></div></div>
     <div class="tablewrap"><table id="dist"></table></div>
@@ -365,7 +501,7 @@
   </section>
 
   <section id="memoSec" class="hh-only">
-    <h2>ハンドヒストリー（今の入力内容を記録）</h2>
+    <h2>アクション</h2>
     <div class="banner" id="mBanner" hidden>
       <div id="mBannerText"></div>
       <div class="row">
@@ -373,14 +509,24 @@
         <button id="mCancel">編集をやめる</button>
       </div>
     </div>
-    <div class="memo-grid">
-      <label for="mTitle">タイトル</label><input type="text" id="mTitle" placeholder="例: BTN vs BB 3betポット" style="width:100%">
-      <label for="mAnte">BBアンティ</label><div class="row" style="gap:4px"><input type="text" id="mAnte" inputmode="decimal" class="stack" placeholder="0"><span class="unit">bb（SB 0.5 / BB 1 は自動）</span></div>
+    <div class="voice">
+      <div class="unit" style="margin-bottom:6px">🎤 しゃべる・書くだけで入力（例：「BTN vs BB　CB 2bb にコール」「ターン チェック チェック」）</div>
+      <div class="vrow">
+        <textarea id="vText" rows="2" placeholder="BTN vs BB フロップ Qh7c2h CB2bbにコール"></textarea>
+        <button class="mic" id="vMic" type="button" title="音声入力">🎤</button>
+      </div>
+      <div class="row" style="margin-top:6px;gap:6px">
+        <button class="primary" id="vApply" type="button">入力に反映</button>
+        <button id="vUndo" type="button" hidden>反映を取り消す</button>
+      </div>
+      <div class="vlog" id="vLog"></div>
     </div>
-    <div class="hint" style="margin:8px 0 4px">プレイヤー欄のポジション・スタックを入れてから、アクションを追加してください。残りスタックとポットは自動で計算されます。</div>
+    <div class="bstrip" id="bStrip"></div>
     <div id="actBox"></div>
+    <div id="actPad"></div>
     <div class="act-result" id="actResult"></div>
-    <div class="memo-grid">
+    <div class="memo-grid" style="margin-top:10px">
+      <label for="mTitle">タイトル</label><input type="text" id="mTitle" placeholder="例: BTN vs BB 3betポット" style="width:100%">
       <label for="mNote">メモ</label><textarea id="mNote" rows="2" placeholder="反省点・相手の傾向など"></textarea>
     </div>
     <div class="row" style="margin-top:10px">
@@ -443,15 +589,20 @@
   <div class="modal-card">
     <div class="eyebrow">Table Setup</div>
     <h3>テーブル設定</h3>
-    <div class="su-label">テーブル人数</div>
+    <div class="su-label">① ゲーム</div>
+    <div class="gameseg" id="suGame" style="display:grid;width:100%">
+      <button data-g="cash">キャッシュ<small>アンティなし</small></button>
+      <button data-g="mtt">トーナメント<small>BBアンティ 1bb</small></button>
+    </div>
+    <div class="su-label">② テーブル人数</div>
     <div class="seg" id="suCount"></div>
-    <div class="su-label">自分の席（タップで選択）</div>
+    <div class="su-label">③ 自分の席（タップで選択）</div>
     <div class="su-table" id="suTable"><div class="su-felt"><span id="suFeltText"></span></div></div>
     <div class="su-grid">
       <div><div class="su-label">初期スタック（全員）</div>
         <div class="row" style="gap:4px"><input type="text" id="suStack" inputmode="decimal" class="stack" placeholder="100"><span class="unit">bb</span></div></div>
-      <div><div class="su-label">BBアンティ</div>
-        <div class="row" style="gap:4px"><input type="text" id="suAnte" inputmode="decimal" class="stack" placeholder="0"><span class="unit">bb</span></div></div>
+      <div id="suAnteBox"><div class="su-label">BBアンティ</div>
+        <div class="row" style="gap:4px"><input type="text" id="suAnte" inputmode="decimal" class="stack" placeholder="1"><span class="unit">bb</span></div></div>
     </div>
     <div class="hint">人数に合わせてポジションを自動で割り振ります。スタックはあとから一人ずつ変更できます。</div>
     <div class="row" style="margin-top:14px;justify-content:center">
@@ -487,6 +638,18 @@
     <button id="rpLast" title="最後">⏭</button>
     <select id="rpSpeed" title="速度"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
     <span class="unit" id="rpCount"></span>
+    <button id="rpVideo" class="primary" style="font-size:14px;width:100%">🎬 動画を保存（X・写真アプリへ）</button>
+  </div>
+</div>
+
+<div class="modal" id="vid" hidden style="z-index:120">
+  <div class="modal-card vid-card">
+    <div class="eyebrow">Export Video</div>
+    <h3 id="vidHead">動画を作成中</h3>
+    <div id="vidStage"></div>
+    <div class="progress"><div id="vidProg"></div></div>
+    <div class="sub" id="vidMsg"></div>
+    <div class="row" id="vidBtns"></div>
   </div>
 </div>
 
@@ -620,13 +783,21 @@ function render() {
   [0, 1, 2].forEach(j => fl.appendChild(slotEl({ t: 'b', j }, 'F' + (j + 1))));
   tu.appendChild(slotEl({ t: 'b', j: 3 }, 'T'));
   rv.appendChild(slotEl({ t: 'b', j: 4 }, 'R'));
+  // ハンドヒストリー用のボード（コンパクト）
+  const bs = document.getElementById('bStrip');
+  bs.innerHTML = '<span class="lb">BOARD</span>';
+  [0, 1, 2, 'g', 3, 'g', 4].forEach(j => bs.appendChild(j === 'g' ? mk('span', 'gap') : slotEl({ t: 'b', j }, ['FLOP', 'FLOP', 'FLOP', 'TURN', 'RIVER'][j])));
+  const bc = mk('button', 'mini', 'クリア'); bc.style.marginLeft = 'auto';
+  bc.onclick = () => { board = [null, null, null, null, null]; active = { t: 'b', j: 0 }; changed(); };
+  bs.appendChild(bc);
 
   document.getElementById('tableInfo').textContent = players.length + '人';
   // players
   const pc = document.getElementById('players');
   pc.innerHTML = '';
   const boardKnown = board.filter(c => c != null);
-  players.forEach((h, i) => {
+  if (mode === 'hh') { players.forEach((h, i) => pc.appendChild(hhPlayerRow(h, i, boardKnown))); }
+  else players.forEach((h, i) => {
     const row = document.createElement('div');
     row.className = 'player';
     const name = document.createElement('div');
@@ -717,6 +888,60 @@ function render() {
   document.getElementById('activeLabel').textContent = lbl;
 }
 
+// ハンドヒストリーのプレイヤー行：ポジション｜ハンド｜スタック・エクイティ｜詳細
+let detailIdx = -1;
+function hhPlayerRow(h, i, boardKnown) {
+  const folded = actions.some(a => a.t === 'fold' && a.p === i);
+  const row = mk('div', 'player hhp' + (folded ? ' folded' : ''));
+  const name = mk('div', 'pname', meta[i].pos || 'P' + (i + 1));
+  name.style.color = PCOLORS[i % PCOLORS.length];
+  if ((meta[i].pos || '').length > 3) name.style.fontSize = '12px';
+  if (i === heroIdx) name.appendChild(mk('small', '', 'YOU'));
+  else if (meta[i].name) { const sm = mk('small', '', meta[i].name); sm.style.color = 'var(--muted)'; sm.style.letterSpacing = '0'; name.appendChild(sm); }
+  const slots = mk('div', 'slots');
+  h.forEach((_, j) => slots.appendChild(slotEl({ t: 'p', i, j }, i === heroIdx ? '?' : '')));
+  const info = mk('div', 'info');
+  const r1 = mk('div', 'row');
+  const stk = mk('input', 'stack'); stk.type = 'text'; stk.inputMode = 'decimal'; stk.placeholder = 'スタック'; stk.value = meta[i].stack;
+  stk.oninput = () => { meta[i].stack = stk.value.trim(); renderActions(); };
+  r1.append(stk, mk('span', 'unit', 'bb'));
+  let made = '';
+  if (h[0] != null && h[1] != null && boardKnown.length >= 3) { const arr = [h[0], h[1], ...boardKnown]; made = handName(evalHand(arr, arr.length)); }
+  const eql = mk('div', 'eqline');
+  eql.innerHTML = `<span class="eq" id="eq${i}"></span><span class="made">${made}</span><span class="wt" id="wt${i}"></span>`;
+  const bar = mk('div', 'bar');
+  bar.innerHTML = `<div class="w" id="bw${i}" style="width:0;background:${PCOLORS[i % PCOLORS.length]}"></div><div class="t" id="bt${i}" style="width:0"></div>`;
+  info.append(r1, eql, bar);
+  const more = mk('button', 'more', detailIdx === i ? '▴' : '⋯'); more.title = '名前・ポジション・削除';
+  more.onclick = () => { detailIdx = detailIdx === i ? -1 : i; render(); startCalc(); };
+  row.append(name, slots, info, more);
+  if (detailIdx === i) {
+    const d = mk('div', 'detail');
+    const nm = mk('input'); nm.type = 'text'; nm.placeholder = '名前（任意）'; nm.value = meta[i].name; nm.style.cssText = 'width:120px;font-family:inherit';
+    nm.onchange = () => { meta[i].name = nm.value.trim(); changed(); };
+    const sel = mk('select'); sel.add(new Option('ポジション', '')); POSITIONS.forEach(p => sel.add(new Option(p, p))); sel.value = meta[i].pos;
+    sel.onchange = () => { meta[i].pos = sel.value; changed(); };
+    const me = mk('button', i === heroIdx ? 'primary' : '', i === heroIdx ? '★ 自分' : '自分にする');
+    me.onclick = () => { heroIdx = i; changed(); };
+    const txt = mk('input'); txt.type = 'text'; txt.placeholder = '例: AhKs'; txt.style.width = '86px';
+    txt.onkeydown = e => { if (e.key === 'Enter') applyText(txt, { t: 'p', i }); };
+    const clr = mk('button', '', 'ハンドを空に'); clr.onclick = () => { players[i] = [null, null]; active = { t: 'p', i, j: 0 }; changed(); };
+    d.append(nm, sel, me, txt, clr);
+    if (players.length > 2) {
+      const del = mk('button', 'danger', 'この席を削除');
+      del.onclick = () => {
+        players.splice(i, 1); meta.splice(i, 1);
+        actions = actions.filter(a => a.p !== i).map(a => ({ ...a, p: a.p > i ? a.p - 1 : a.p }));
+        if (heroIdx === i) heroIdx = 0; else if (heroIdx > i) heroIdx--;
+        detailIdx = -1; active = null; advanceActive(); changed();
+      };
+      d.appendChild(del);
+    }
+    row.appendChild(d);
+  }
+  return row;
+}
+
 // 画面下に固定したカード選択の高さぶん、本文の下に余白を確保
 new ResizeObserver(() => {
   document.documentElement.style.setProperty('--pickerH', document.getElementById('pickerSec').offsetHeight + 'px');
@@ -725,7 +950,19 @@ new ResizeObserver(() => {
 function pickCard(c) {
   if (!active) return;
   setSlot(active, c);
+  const a = active;
   advanceActive();
+  if (mode === 'hh') {
+    // ハンドヒストリーでは、必要な分が入ったらカード選択をたたんでアクション入力に戻る
+    let done = false;
+    if (a.t === 'p') done = players[a.i].every(x => x != null);
+    else {
+      const pg = handProgress(curHand());
+      const need = pg.state === 'act' ? BOARD_N[pg.street] : pg.state === 'over' ? 0 : 5;
+      done = board.slice(0, Math.max(need, a.j + 1)).every(x => x != null);
+    }
+    if (done) { active = null; setPickerCollapsed(true); }
+  }
   changed();
 }
 
@@ -798,6 +1035,17 @@ function startCalc() {
     document.getElementById('prog').style.width = '0';
     return;
   }
+  if (mode === 'hh' && pUnknown.length) {
+    // ハンドヒストリーでは推定（モンテカルロ）はしない。全員のハンドが分かったときだけ正確に計算する
+    players.forEach((_, i) => {
+      const e = document.getElementById('eq' + i); if (e) e.textContent = foldedSet.has(i) ? 'FOLD' : '';
+      const w = document.getElementById('bw' + i); if (w) w.style.width = '0';
+      const t = document.getElementById('bt' + i); if (t) t.style.width = '0';
+    });
+    document.getElementById('status').textContent = '';
+    lastEq = null;
+    return;
+  }
   const scores = new Int32Array(P);
   function evalTrial() {
     let best = -1, nb = 0;
@@ -811,11 +1059,11 @@ function startCalc() {
   }
   const setBoard = (j, c) => { for (const i of live) hands[i][2 + j] = c; };
 
-  let total, mode, doStep;
+  let total, calcMode, doStep;
   if (pUnknown.length === 0) {
     // 厳密計算: 残りボードを全列挙
     const k = bUnknown.length, n = deck.length;
-    total = comb(n, k); mode = '厳密計算（全' + total.toLocaleString() + '通り）';
+    total = comb(n, k); calcMode = '厳密計算（全' + total.toLocaleString() + '通り）';
     const idx = Array.from({ length: k }, (_, i) => i);
     let more = true;
     doStep = () => {
@@ -830,7 +1078,7 @@ function startCalc() {
     };
   } else {
     // モンテカルロ
-    total = MC_TRIALS; mode = 'モンテカルロ（' + total.toLocaleString() + '回）';
+    total = MC_TRIALS; calcMode = 'モンテカルロ（' + total.toLocaleString() + '回）';
     const d = deck.slice(), need = pUnknown.length + bUnknown.length, L = d.length;
     doStep = () => {
       for (let t = 0; t < need; t++) {
@@ -856,14 +1104,14 @@ function startCalc() {
     show(st, P);
     prog.style.width = (done / total * 100) + '%';
     if (done < total) {
-      statusEl.textContent = `${mode} 計算中… ${(done / total * 100).toFixed(0)}%`;
+      statusEl.textContent = `${calcMode} 計算中… ${(done / total * 100).toFixed(0)}%`;
       setTimeout(step, 0);
     } else {
-      statusEl.textContent = `${mode} 完了（${((performance.now() - t0) / 1000).toFixed(2)}秒）`;
+      statusEl.textContent = `${calcMode} 完了（${((performance.now() - t0) / 1000).toFixed(2)}秒）`;
       lastEq = Array.from(st.eq, x => x / st.n);
     }
   }
-  statusEl.textContent = mode + ' 計算中…';
+  statusEl.textContent = calcMode + ' 計算中…';
   step();
 }
 
@@ -908,8 +1156,6 @@ document.getElementById('resetAll').onclick = () => {
   active = { t: 'p', i: 0, j: 0 }; changed();
 };
 document.getElementById('clearBoard').onclick = () => { board = [null, null, null, null, null]; active = { t: 'b', j: 0 }; changed(); };
-const bt = document.getElementById('boardText');
-bt.onkeydown = e => { if (e.key === 'Enter') applyText(bt, { t: 'b' }); };
 
 // ===== ハンド進行（アクション・スタック計算） =====
 const $ = id => document.getElementById(id);
@@ -995,15 +1241,22 @@ function simulate(h, partial = false) {
   snap('start', { text: sb >= 0 || bb >= 0 ? 'ブラインド' : '' });
 
   const acts = sortActions(h.actions || []);
+  let acted = new Set(); // このストリートで最後のベット/レイズ以降に行動した人
   for (const a of acts) {
     const p = a.p;
     if (p == null || p < 0 || p >= n) continue;
-    if (a.st !== street) { collect(); street = a.st; lastActor = null; snap('deal', { text: '' }); }
+    if (a.st !== street) {
+      collect();
+      // 飛ばしたストリートも画面に出す
+      for (let k = SI(street) + 1; k <= SI(a.st); k++) { street = STREET_KEYS[k]; snap('deal', { text: '' }); }
+      lastActor = null; acted = new Set();
+    }
     const mx = Math.max(...bet);
     if (a.t === 'fold') folded[p] = true;
     else if (a.t === 'call') pay(p, mx - bet[p]);
     else if (a.t === 'bet' || a.t === 'raise') pay(p, numOr(a.amt, 0) - bet[p]);
     else if (a.t === 'allin') pay(p, Infinity);
+    if (bet[p] > mx) acted = new Set([p]); else acted.add(p);
     lastActor = p;
     const amt = ['call', 'bet', 'raise', 'allin'].includes(a.t) ? ' ' + fbb(bet[p]) : '';
     const autoAllin = a.t !== 'allin' && a.t !== 'fold' && stack[p] <= 0;
@@ -1013,7 +1266,7 @@ function simulate(h, partial = false) {
       jp: `${posName(ps, p)} ${ACT_JP[a.t]}${amt ? amt + 'bb' : ''}${autoAllin ? '（オールイン）' : ''}`,
     });
   }
-  if (partial) return { stack, bet, folded, street, lastActor, ev };
+  if (partial) return { stack, bet, folded, street, lastActor, ev, acted, pot };
 
   // ハンドの終わり
   collect();
@@ -1046,25 +1299,53 @@ function simulate(h, partial = false) {
   return { ev, stack, folded, street };
 }
 
-// 次に行動するプレイヤーと既定アクション
-function nextActor(h, st) {
-  const sim = simulate({ ...h, actions: h.actions.filter(a => SI(a.st) <= SI(st)) }, true);
-  const n = h.players.length, order = actOrder(h.players, st);
-  const sameSt = sim.street === st;
-  const bet = sameSt ? sim.bet : new Array(n).fill(0);
-  let start = 0;
-  if (sameSt && sim.lastActor != null) start = order.indexOf(sim.lastActor) + 1;
-  for (let k = 0; k < n; k++) {
-    const i = order[(start + k) % n];
-    if (!sim.folded[i] && sim.stack[i] > 0) return { p: i, t: Math.max(...bet) > bet[i] ? 'call' : 'check' };
+// ===== ハンドの進行状況（次は誰の番か・ストリートが終わったか） =====
+let game = 'cash'; // 'cash' = キャッシュ（アンティなし） / 'mtt' = トーナメント（BBアンティあり）
+function handProgress(h) {
+  const ps = h.players, n = ps.length;
+  const sim = simulate(h, true);
+  const live = ps.map((_, i) => i).filter(i => !sim.folded[i]);
+  const base = { sim, live, pot: sim.pot + sum(sim.bet), stack: sim.stack, street: sim.street };
+  if (h.actions.length && live.length <= 1) return { ...base, state: 'over' };
+  let st = sim.street;
+  const canAct = live.filter(i => sim.stack[i] > 0);
+  const mx = Math.max(...sim.bet);
+  let pending = canAct.filter(i => !sim.acted.has(i) || sim.bet[i] < mx);
+  if (canAct.length <= 1 && canAct.every(i => sim.bet[i] >= mx)) pending = [];
+  if (!pending.length) {
+    if (canAct.length <= 1) return { ...base, state: 'runout' };
+    if (st === 'river') return { ...base, state: 'showdown' };
+    st = STREET_KEYS[SI(st) + 1];
+    const p = actOrder(ps, st).find(i => canAct.includes(i));
+    return { ...base, state: 'act', street: st, actor: p, bet: new Array(n).fill(0), maxBet: 0, toCall: 0, pending: canAct, newStreet: true };
   }
-  return { p: order[0], t: 'check' };
+  const order = actOrder(ps, st);
+  const start = sim.lastActor != null ? order.indexOf(sim.lastActor) + 1 : 0;
+  let actor = pending[0];
+  for (let k = 0; k < n; k++) { const i = order[(start + k) % n]; if (pending.includes(i)) { actor = i; break; } }
+  return { ...base, state: 'act', street: st, actor, bet: sim.bet, maxBet: mx, toCall: Math.max(0, mx - sim.bet[actor]), pending };
 }
 
+// ベット・レイズ額の候補（合計額 bb）
+function sizeOptions(pg) {
+  const { street, maxBet, pot, bet, actor, stack } = pg;
+  const cap = bet[actor] + stack[actor];
+  const r = x => x >= 20 ? Math.round(x * 2) / 2 : Math.round(x * 10) / 10;
+  let o;
+  if (street === 'pre' && maxBet <= 1) o = [2, 2.2, 2.5, 3].map(x => [x, 'オープン']);
+  else if (maxBet > 0) {
+    const potRaise = r(pot + (maxBet - bet[actor]) + maxBet);
+    o = [[r(maxBet * 2.2), '2.2倍'], [r(maxBet * 2.5), '2.5倍'], [r(maxBet * 3), '3倍'], [potRaise, 'ポット']];
+  } else o = [[1 / 3, '33%'], [1 / 2, '50%'], [3 / 4, '75%'], [1, 'ポット']].map(([f, l]) => [r(pot * f), l]);
+  const seen = new Set();
+  return o.filter(([x]) => x > maxBet && x < cap && !seen.has(x) && seen.add(x));
+}
+
+function curAnte() { return game === 'mtt' ? ($('mAnte').value.trim() || '1') : ''; }
 function curHand() {
   return {
     players: players.map((h, i) => ({ cards: [...h], pos: meta[i].pos, stack: meta[i].stack, name: meta[i].name })),
-    board: [...board], actions, ante: $('mAnte').value.trim(), hero: heroIdx,
+    board: [...board], actions, ante: curAnte(), game, hero: heroIdx,
   };
 }
 function normHand(m) {
@@ -1072,11 +1353,126 @@ function normHand(m) {
     players: m.players.map(p => ({ cards: [p.cards[0] ?? null, p.cards[1] ?? null], pos: p.pos || '', stack: p.stack ?? '', name: p.name || '' })),
     board: [0, 1, 2, 3, 4].map(j => m.board[j] ?? null),
     actions: m.actions || [], ante: m.ante || '', hero: m.hero ?? 0,
+    game: m.game || (numOr(m.ante, 0) > 0 ? 'mtt' : 'cash'),
   };
 }
 
-// ===== アクション入力欄 =====
+// ===== キャッシュ / トーナメント =====
+function setGame(g, ante) {
+  game = g === 'mtt' ? 'mtt' : 'cash';
+  $('mGame').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.g === game));
+  $('mAnteBox').style.display = game === 'mtt' ? '' : 'none';
+  if (ante !== undefined) $('mAnte').value = game === 'mtt' ? (ante || '1') : '';
+}
+$('mGame').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  setGame(b.dataset.g, b.dataset.g === 'mtt' ? ($('mAnte').value || '1') : '');
+  changed();
+};
+$('mAnte').oninput = () => renderActions();
+
+// ===== アクションのタイムライン（入力画面と履歴で共通） =====
+const ACT_SHORT = { fold: 'フォールド', check: 'チェック', call: 'コール', bet: 'ベット', raise: 'レイズ', allin: 'オールイン' };
+function streetBoardHtml(b, st) {
+  const n = BOARD_N[st]; if (!n) return '';
+  return (st === 'flop' ? b.slice(0, 3) : [b[n - 1]]).map(cardHtml).join(' ');
+}
+function buildTimeline(h, opt = {}) {
+  const ps = h.players, sim = simulate(h);
+  const wrap = mk('div', 'tl');
+  let acts = null, stEl = null;
+  sim.ev.forEach(e => {
+    if (e.kind === 'start' || e.kind === 'deal') {
+      stEl = mk('div', 'tl-st');
+      const hd = mk('div', 'tl-hd');
+      hd.innerHTML = `<span class="tl-name">${STREET_EN[e.street]}</span>${e.boardN ? '<span>' + streetBoardHtml(h.board, e.street) + '</span>' : ''}`
+        + `<span class="tl-pot">POT ${fbb(e.pot + sum(e.bet))}bb</span>`;
+      acts = mk('div', 'tl-acts');
+      stEl.append(hd, acts); wrap.appendChild(stEl);
+    } else if (e.kind === 'act') {
+      const amt = ['call', 'bet', 'raise', 'allin'].includes(e.type) ? ' ' + fbb(e.bet[e.actor]) : '';
+      const ai = e.stack[e.actor] <= 0 && e.type !== 'allin' && e.type !== 'fold' ? ' (AI)' : '';
+      const c = mk(opt.onPick ? 'button' : 'span', 'ac ac-' + e.type + (opt.sel === e.ai ? ' sel' : ''));
+      c.innerHTML = `<b>${esc(posName(ps, e.actor))}</b>${ACT_SHORT[e.type]}${amt}${ai}${e.note ? ' 💬' : ''}`;
+      if (opt.onPick) { c.type = 'button'; c.onclick = () => opt.onPick(e.ai); }
+      acts.appendChild(c);
+      if (e.note && !opt.onPick) { const nt = mk('div', 'tl-note'); nt.textContent = `💬 ${seatName(ps, e.actor)}：${e.note}`; stEl.appendChild(nt); }
+      if (opt.sel === e.ai && opt.editor) stEl.appendChild(opt.editor);
+    } else if (e.net) {
+      const r = mk('div', 'tl-res');
+      r.innerHTML = '<span class="tl-name">RESULT</span>　' + ps.map((_, i) => i).filter(i => Math.abs(e.net[i]) > 1e-9).map(i => {
+        const v = e.net[i];
+        return `<span class="${v > 0 ? 'win' : 'lose'}">${esc(seatName(ps, i))} ${v > 0 ? '+' : ''}${fbb(v)}bb${e.hands && e.hands[i] ? '（' + e.hands[i] + '）' : ''}</span>`;
+      }).join('　');
+      wrap.appendChild(r);
+    } else if (e.kind === 'end') {
+      wrap.appendChild(mk('div', 'tl-res unit', 'SHOWDOWN（全員のハンドを入れると勝敗が出ます）'));
+    }
+  });
+  return wrap;
+}
+
+// ===== アクション入力 =====
 function mk(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+let editAi = -1, padNote = '';
+function addAction(pg, t, amt) {
+  actions.push({ st: pg.street, p: pg.actor, t, amt: amt != null ? String(amt) : '', note: padNote.trim() });
+  padNote = ''; editAi = -1;
+  afterAction();
+}
+// ボードが必要になったら、そのスロットを選択状態にしてカード選択を開く
+function afterAction() {
+  const pg = handProgress(curHand());
+  const need = pg.state === 'act' ? BOARD_N[pg.street] : pg.state === 'over' ? 0 : 5;
+  const j = board.findIndex((c, k) => k < need && c == null);
+  if (j >= 0) { active = { t: 'b', j }; setPickerCollapsed(false); }
+  changed();
+}
+// 選んだ人の番まで、間の人をフォールド（ベットがなければチェック）で埋める
+function fillTo(target) {
+  for (let k = 0; k < 20; k++) {
+    const pg = handProgress(curHand());
+    if (pg.state !== 'act' || pg.actor === target) break;
+    actions.push({ st: pg.street, p: pg.actor, t: pg.toCall > 0 || pg.street === 'pre' ? 'fold' : 'check', amt: '', note: '' });
+  }
+  afterAction();
+}
+
+function buildEditor(ai) {
+  const a = actions[ai], ps = curHand().players;
+  const ed = mk('div', 'ed');
+  const r1 = mk('div', 'row');
+  const sp = mk('select'); ps.forEach((_, i) => sp.add(new Option(seatName(ps, i), i))); sp.value = a.p;
+  sp.onchange = () => { a.p = +sp.value; changed(); };
+  r1.append(mk('span', 'unit', `${STREET_JP[a.st]} の ${ai + 1} 番目`), sp);
+  const types = mk('div', 'types');
+  ACT_TYPES.forEach(([v, l]) => {
+    const b = mk('button', v === a.t ? 'on' : '', l);
+    b.onclick = () => { a.t = v; changed(); };
+    types.appendChild(b);
+  });
+  ed.append(r1, types);
+  if (a.t === 'bet' || a.t === 'raise') {
+    const r2 = mk('div', 'row');
+    const am = mk('input', 'stack'); am.type = 'text'; am.inputMode = 'decimal'; am.value = a.amt || ''; am.placeholder = '合計';
+    am.onchange = () => { a.amt = am.value.trim(); changed(); };
+    r2.append(mk('span', 'unit', 'このストリートの合計'), am, mk('span', 'unit', 'bb'));
+    ed.appendChild(r2);
+  }
+  const note = mk('input', 'note'); note.type = 'text'; note.placeholder = '思考メモ（任意）'; note.value = a.note || ''; note.style.fontFamily = 'inherit';
+  note.oninput = () => { a.note = note.value; };
+  note.onchange = () => renderActions();
+  ed.appendChild(note);
+  const r3 = mk('div', 'row');
+  const del = mk('button', 'danger', 'このアクションを削除'); del.onclick = () => { actions.splice(ai, 1); editAi = -1; changed(); };
+  const cut = mk('button', 'danger', 'ここから後を削除'); cut.onclick = () => {
+    const st = SI(a.st); actions = actions.filter((x, k) => SI(x.st) < st || (x.st === a.st && k < ai)); editAi = -1; changed();
+  };
+  const close = mk('button', '', '閉じる'); close.onclick = () => { editAi = -1; renderActions(); };
+  r3.append(del, cut, close);
+  ed.appendChild(r3);
+  return ed;
+}
 
 function renderActions() {
   const box = $('actBox'); if (!box) return;
@@ -1087,65 +1483,16 @@ function renderActions() {
     renderActions.foldKey = fk;
     if (!first) { lastEq = null; clearTimeout(schedTimer); schedTimer = setTimeout(startCalc, 150); }
   }
-  const h = curHand(), ps = h.players, sim = simulate(h);
-  const after = {}; sim.ev.forEach(e => { if (e.kind === 'act') after[e.ai] = e; });
+  if (editAi >= actions.length) editAi = -1;
+  const h = curHand(), ps = h.players;
   box.innerHTML = '';
-  STREET_KEYS.forEach(st => {
-    const div = mk('div', 'act-street');
-    const h3 = mk('h3'); h3.appendChild(mk('span', '', STREET_JP[st]));
-    const bn = BOARD_N[st];
-    if (bn) {
-      const cs = mk('span'); cs.innerHTML = board.slice(bn === 3 ? 0 : bn - 1, bn).map(cardHtml).join(' ');
-      h3.appendChild(cs);
-    }
-    const head = sim.ev.find(e => e.street === st && (e.kind === 'start' || e.kind === 'deal'));
-    if (head) {
-      const live = ps.map((_, i) => i).filter(i => !head.folded[i]);
-      h3.appendChild(mk('small', '', `ポット ${fbb(head.pot + sum(head.bet))}bb ／ 残 ` + live.map(i => `${posName(ps, i)} ${fbb(head.stack[i])}`).join(', ')));
-    }
-    div.appendChild(h3);
+  box.appendChild(buildTimeline(h, {
+    onPick: ai => { editAi = editAi === ai ? -1 : ai; renderActions(); },
+    sel: editAi, editor: editAi >= 0 ? buildEditor(editAi) : null,
+  }));
+  renderPad(h);
 
-    actions.forEach((a, ai) => {
-      if (a.st !== st) return;
-      const row = mk('div', 'act-row'), top = mk('div', 'row');
-      const sp = mk('select');
-      ps.forEach((_, i) => sp.add(new Option(seatName(ps, i), i)));
-      sp.value = a.p; sp.onchange = () => { a.p = +sp.value; renderActions(); };
-      const ts = mk('select');
-      ACT_TYPES.forEach(([v, l]) => ts.add(new Option(l, v)));
-      ts.value = a.t; ts.onchange = () => { a.t = ts.value; renderActions(); };
-      top.append(sp, ts);
-      if (a.t === 'bet' || a.t === 'raise') {
-        const am = mk('input', 'stack'); am.type = 'text'; am.inputMode = 'decimal'; am.placeholder = '合計';
-        am.value = a.amt || ''; am.title = 'このストリートでの合計ベット額（bb）';
-        am.onchange = () => { a.amt = am.value.trim(); renderActions(); };
-        top.append(am, mk('span', 'unit', 'bb'));
-      }
-      const e = after[ai];
-      if (e) top.appendChild(mk('span', 'after', `残 ${fbb(e.stack[a.p])}bb ／ ポット ${fbb(e.pot + sum(e.bet))}`));
-      const del = mk('button', 'danger mini', '×'); del.title = 'このアクションを削除';
-      del.onclick = () => { actions.splice(ai, 1); renderActions(); };
-      top.appendChild(del);
-      row.appendChild(top);
-      const note = mk('input', 'note'); note.type = 'text'; note.placeholder = '思考メモ（任意）'; note.value = a.note || '';
-      note.oninput = () => { a.note = note.value; };
-      row.appendChild(note);
-      div.appendChild(row);
-    });
-
-    const add = mk('button', 'mini', '＋ アクション');
-    add.onclick = () => {
-      const na = nextActor(curHand(), st);
-      let pos = actions.length;
-      for (let k = actions.length - 1; k >= 0; k--) { if (SI(actions[k].st) <= SI(st)) { pos = k + 1; break; } if (k === 0) pos = 0; }
-      actions.splice(pos, 0, { st, p: na.p, t: na.t, amt: '', note: '' });
-      renderActions();
-    };
-    div.appendChild(add);
-    box.appendChild(div);
-  });
-
-  const last = sim.ev[sim.ev.length - 1];
+  const sim = simulate(h), last = sim.ev[sim.ev.length - 1];
   const res = $('actResult');
   if (last.net) {
     res.innerHTML = '結果： ' + ps.map((_, i) => i).filter(i => Math.abs(last.net[i]) > 1e-9).map(i => {
@@ -1154,6 +1501,309 @@ function renderActions() {
     }).join('　');
   } else res.textContent = '';
 }
+
+function renderPad(h) {
+  const padEl = $('actPad'); padEl.innerHTML = '';
+  const ps = h.players, pg = handProgress(h);
+  const pad = mk('div', 'pad');
+  const need = pg.state === 'act' ? BOARD_N[pg.street] : pg.state === 'over' ? 0 : 5;
+  const missing = board.slice(0, need).filter(c => c == null).length;
+  const boardPrompt = () => {
+    if (!missing) return null;
+    const m = mk('div', 'row'); m.style.marginBottom = '8px';
+    const label = need === 3 && missing === 3 ? 'フロップの3枚' : need === 5 && pg.state !== 'act' ? '残りのボード' : `${STREET_JP[pg.street]}のカード`;
+    m.appendChild(mk('span', 'pad-msg', `🂠 ${label}を入れてください`));
+    const b = mk('button', 'mini', 'カードを選ぶ');
+    b.onclick = () => { active = { t: 'b', j: board.findIndex((c, k) => k < need && c == null) }; setPickerCollapsed(false); render(); };
+    m.appendChild(b);
+    return m;
+  };
+  const undo = mk('button', '', '↶ 1つ戻す');
+  undo.disabled = !actions.length;
+  undo.onclick = () => { actions.pop(); editAi = -1; changed(); };
+
+  if (pg.state !== 'act') {
+    const msg = mk('div', 'pad-msg');
+    const live = pg.live;
+    if (pg.state === 'over') msg.innerHTML = `ハンド終了 ― ${esc(seatName(ps, live[0]))} の勝ち<span class="unit">保存・リプレイができます。直すときは上のアクションをタップ。</span>`;
+    else {
+      const known = live.every(i => ps[i].cards[0] != null && ps[i].cards[1] != null);
+      msg.innerHTML = (pg.state === 'runout' ? 'オールイン' : 'ショーダウン')
+        + `<span class="unit">${missing ? 'ボードを入れると勝敗が出ます。' : ''}${known ? '' : '相手のハンドを入れると勝敗が出ます（不明のままでも保存できます）。'}${!missing && known ? '保存・リプレイができます。' : ''}</span>`;
+    }
+    const bp = boardPrompt(); if (bp) pad.appendChild(bp);
+    const f = mk('div', 'pad-foot'); f.appendChild(undo);
+    pad.append(msg, f);
+    padEl.appendChild(pad);
+    return;
+  }
+
+  const p = pg.actor, stack = pg.stack[p];
+  const head = mk('div', 'pad-head');
+  head.innerHTML = `<span class="stn">${STREET_EN[pg.street]}</span><span class="who" style="color:${PCOLORS[p % PCOLORS.length]}">${esc(posName(ps, p))}</span>`
+    + `<span class="sub">${ps[p].name ? esc(ps[p].name) + ' ・ ' : ''}残 ${fbb(stack)}bb ・ ポット ${fbb(pg.pot)}bb${pg.toCall > 0 ? ` ・ コール ${fbb(Math.min(pg.toCall, stack))}` : ''}</span>`;
+  pad.appendChild(head);
+  const bp = boardPrompt(); if (bp) pad.appendChild(bp);
+  if (ps.some(x => !x.pos)) pad.appendChild(mk('div', 'hint', '※ ポジション未設定の人がいます。「テーブル設定」か各プレイヤーの「⋯」で設定すると行動順が正しくなります。'));
+
+  // 行動する人を選ぶ（後ろの人を選ぶと間の人はフォールド扱い）
+  const order = actOrder(ps, pg.street), k0 = order.indexOf(p);
+  const seq = order.slice(k0).concat(order.slice(0, k0)).filter(i => pg.pending.includes(i));
+  if (seq.length > 1) {
+    const seats = mk('div', 'pad-seats');
+    seq.forEach(i => {
+      const b = mk('button', i === p ? 'on' : '', posName(ps, i));
+      b.title = i === p ? '今の番' : 'この人まで飛ばす（間の人はフォールド／チェック）';
+      if (i !== p) b.onclick = () => fillTo(i);
+      seats.appendChild(b);
+    });
+    seats.appendChild(mk('span', 'unit', '← 後ろの人を押すと間はフォールド'));
+    pad.appendChild(seats);
+  }
+
+  const main = mk('div', 'pad-main');
+  main.style.gridTemplateColumns = 'repeat(auto-fit, minmax(0, 1fr))';
+  const btn = (cls, label, small, fn) => { const b = mk('button', cls); b.innerHTML = label + (small ? `<small>${small}</small>` : ''); b.onclick = fn; main.appendChild(b); };
+  const callAll = pg.toCall >= stack;
+  if (pg.toCall > 0) {
+    btn('b-fold', 'フォールド', '', () => addAction(pg, 'fold'));
+    btn('b-call', 'コール', callAll ? `オールイン ${fbb(stack)}` : fbb(pg.toCall) + 'bb', () => addAction(pg, 'call'));
+  } else btn('b-call', 'チェック', '', () => addAction(pg, 'check'));
+  if (!callAll) btn('b-allin', 'オールイン', fbb(pg.bet[p] + stack) + 'bb', () => addAction(pg, 'allin'));
+  pad.appendChild(main);
+
+  if (!callAll) {
+    const kind = pg.maxBet > 0 ? 'raise' : 'bet';
+    const opts = sizeOptions(pg);
+    if (opts.length) {
+      const sz = mk('div', 'pad-sizes');
+      opts.forEach(([x, l]) => {
+        const b = mk('button'); b.innerHTML = `${fbb(x)}<small>${l}</small>`;
+        b.onclick = () => addAction(pg, kind, x);
+        sz.appendChild(b);
+      });
+      pad.appendChild(sz);
+    }
+    const cu = mk('div', 'pad-custom');
+    const inp = mk('input', 'stack'); inp.type = 'text'; inp.inputMode = 'decimal';
+    inp.placeholder = (kind === 'raise' ? 'レイズ' : 'ベット') + '額（合計bb）';
+    const go = mk('button', 'primary', kind === 'raise' ? 'レイズ' : 'ベット');
+    const submit = () => {
+      const x = parseFloat(inp.value);
+      if (!(x > pg.maxBet)) { inp.classList.add('err'); setTimeout(() => inp.classList.remove('err'), 900); return; }
+      if (x >= pg.bet[p] + stack) addAction(pg, 'allin'); else addAction(pg, kind, x);
+    };
+    go.onclick = submit; inp.onkeydown = e => { if (e.key === 'Enter') submit(); };
+    cu.append(inp, mk('span', 'unit', 'bb'), go);
+    pad.appendChild(cu);
+  }
+  const f = mk('div', 'pad-foot');
+  const note = mk('input'); note.type = 'text'; note.placeholder = '思考メモ（このアクションに付く・任意）'; note.value = padNote;
+  note.oninput = () => { padNote = note.value; };
+  f.append(note, undo);
+  pad.appendChild(f);
+  padEl.appendChild(pad);
+}
+
+// ===== しゃべる・書くだけで入力（例:「BTN vs BB CB 2bb にコール」） =====
+const VP = {
+  frac: [[/^(ハーフ|半分|1\/2|2分の1|二分の一)/, .5], [/^(3分の1|1\/3|三分の一)/, 1 / 3], [/^(3分の2|2\/3|三分の二)/, 2 / 3],
+         [/^(4分の3|3\/4|四分の三)/, .75], [/^(ポットサイズ|ポット|pot)/, 1]],
+  act: [[/^(cb|cベット|シーベット|シービー|コンティニュエーションベット|コンベット)/, 'cb'],
+        [/^(3ベット|スリーベット|3bet|4ベット|フォーベット|4bet|5ベット|リレイズ|レイズ|raise)/, 'raise'],
+        [/^(オープン|open|レイズイン)/, 'open'],
+        [/^(オールイン|all-?in|allin|ジャム|jam|シャブ|プッシュ|push)/, 'allin'],
+        [/^(ドンク|リード|ベット|bet|打って|打った|打つ|打ち)/, 'bet'],
+        [/^(コール|call|リンプ|limp)/, 'call'],
+        [/^(チェック|check)/, 'check'],
+        [/^(フォールド|fold|降り|おり)/, 'fold']],
+  street: [[/^(プリフロップ|プリフロ|preflop)/, 'pre'], [/^(フロップ|flop)/, 'flop'], [/^(ターン|turn)/, 'turn'], [/^(リバー|river)/, 'river']],
+  pos: [[/^(utg\+?2|ユーティージープラスツー)/, 'UTG+2'], [/^(utg\+?1|ユーティージープラスワン)/, 'UTG+1'],
+        [/^(utg|アンダーザガン|ユーティージー|ユーティジー)/, 'UTG'], [/^(lj|ロージャック|エルジェー)/, 'LJ'], [/^(hj|ハイジャック|エイチジェー)/, 'HJ'],
+        [/^(co|カットオフ|シーオー)/, 'CO'], [/^(btn|ボタン|ビーティーエヌ)/, 'BTN'], [/^(sb|スモールブラインド|スモール|エスビー)/, 'SB'],
+        [/^(bb|ビッグブラインド|ビッグ|ビービー)/, 'BB']],
+};
+// 文章 → 部品（ポジション・アクション・額・カードなど）
+function voiceTokens(text) {
+  let s = text.normalize('NFKC').toLowerCase().replace(/(\d)\s*点\s*(\d)/g, '$1.$2');
+  const out = [];
+  while (s.length) {
+    let m, hit = false;
+    const tryList = (list, kind) => { for (const [re, v] of list) if ((m = s.match(re))) { out.push({ kind, v }); s = s.slice(m[0].length); return true; } return false; };
+    if (tryList(VP.frac, 'frac') || tryList(VP.act, 'act')) continue;
+    if ((m = s.match(/^(\d+(?:\.\d+)?)\s*(倍|x(?![a-z]))/))) { out.push({ kind: 'mult', v: +m[1] }); s = s.slice(m[0].length); continue; }
+    if ((m = s.match(/^(\d+(?:\.\d+)?)\s*(%|パーセント)/))) { out.push({ kind: 'frac', v: +m[1] / 100 }); s = s.slice(m[0].length); continue; }
+    if ((m = s.match(/^(10|[2-9tjqka])\s?([shdc♠♥♦♣])/))) {
+      const rc = m[1] === '10' ? 'T' : m[1].toUpperCase();
+      let su = SUITS.indexOf(m[2]); if (su < 0) su = SUIT_SYM.indexOf(m[2]);
+      out.push({ kind: 'card', v: RANKS.indexOf(rc) * 4 + su }); s = s.slice(m[0].length); continue;
+    }
+    if ((m = s.match(/^(\d+(?:\.\d+)?)\s*(bb|ビービー|ビッグ)?/))) { out.push({ kind: 'num', v: +m[1] }); s = s.slice(m[0].length); continue; }
+    if ((m = s.match(/^(vs|v\.s\.|対|ブイエス|バーサス|versus)/))) { out.push({ kind: 'vs' }); s = s.slice(m[0].length); continue; }
+    if ((m = s.match(/^(ハンド|自分|ヒーロー|hero|hand)/))) { out.push({ kind: 'hero' }); s = s.slice(m[0].length); continue; }
+    if (tryList(VP.street, 'street') || tryList(VP.pos, 'pos')) continue;
+    s = s.slice(1); hit = hit; // 助詞・記号などは読み飛ばす
+  }
+  return out;
+}
+// 部品 → 命令の並び
+function voiceCommands(tokens) {
+  const cmds = []; let pos = null, last = null, amt = null;
+  for (let k = 0; k < tokens.length; k++) {
+    const t = tokens[k];
+    if (t.kind === 'pos') {
+      if (tokens[k + 1] && tokens[k + 1].kind === 'vs' && tokens[k + 2] && tokens[k + 2].kind === 'pos') {
+        cmds.push({ k: 'vs', a: t.v, b: tokens[k + 2].v }); k += 2; last = null; pos = null;
+      } else pos = t.v;
+    } else if (t.kind === 'act') {
+      last = { k: 'act', t: t.v, pos }; if (amt) { Object.assign(last, amt); amt = null; }
+      cmds.push(last); pos = null;
+    } else if (t.kind === 'num' || t.kind === 'frac' || t.kind === 'mult') {
+      const a = { [t.kind]: t.v };
+      if (last && cmds[cmds.length - 1] === last && last.num == null && last.frac == null && last.mult == null && last.t !== 'call') Object.assign(last, a);
+      else amt = a;
+    } else if (t.kind === 'street') { cmds.push({ k: 'street', st: t.v }); last = null; }
+    else if (t.kind === 'card') cmds.push({ k: 'card', c: t.v });
+    else if (t.kind === 'hero') cmds.push({ k: 'hero' });
+  }
+  return cmds;
+}
+
+let voiceUndo = null;
+function applyVoice(text) {
+  const cmds = voiceCommands(voiceTokens(text));
+  const log = [], ng = [];
+  if (!cmds.length) { showVoiceLog(log, ['読み取れるアクションがありませんでした']); return; }
+  voiceUndo = { actions: actions.map(a => ({ ...a })), board: [...board], players: players.map(h => [...h]) };
+  const pg = () => handProgress(curHand());
+  const posIdx = P => meta.findIndex(m => m.pos === P);
+  const r = x => x >= 20 ? Math.round(x * 2) / 2 : Math.round(x * 10) / 10;
+  const push = (t, amt, auto) => {
+    const g = pg(); if (g.state !== 'act') return false;
+    actions.push({ st: g.street, p: g.actor, t, amt: amt != null ? String(amt) : '', note: '' });
+    const after = simulate(curHand(), true);
+    const shown = ['call', 'bet', 'raise', 'allin'].includes(t) ? ' ' + fbb(after.bet[g.actor]) + 'bb' : '';
+    log.push(`${STREET_JP[g.street]}：${posName(meta.map(x => x), g.actor)} ${ACT_JP[t]}${shown}${auto ? '（自動）' : ''}`);
+    return true;
+  };
+  const skipTo = p => {
+    for (let k = 0; k < 20; k++) {
+      const g = pg();
+      if (g.state !== 'act') return false;
+      if (g.actor === p) return true;
+      if (!g.pending.includes(p)) return false;
+      push(g.toCall > 0 || g.street === 'pre' ? 'fold' : 'check', null, true);
+    }
+    return false;
+  };
+  const doAct = (c, forced) => {
+    let P = forced != null ? forced : c.pos ? posIdx(c.pos) : null;
+    if (c.pos && P < 0) { ng.push(`${c.pos} はこのテーブルにいません`); return; }
+    if (c.t === 'cb' && P == null) {
+      const ag = [...actions].reverse().find(a => a.st === 'pre' && ['raise', 'bet', 'allin'].includes(a.t));
+      if (ag) P = ag.p;
+    }
+    if (P != null && !skipTo(P)) { ng.push(`${posName(meta, P)} の番にできませんでした（${ACT_SHORT[c.t] || c.t}）`); return; }
+    const g = pg();
+    if (g.state !== 'act') { ng.push(`「${ACT_SHORT[c.t] || c.t}」を入れる場面がありません`); return; }
+    let t = c.t;
+    if (t === 'check' && g.toCall > 0) { ng.push(`${posName(meta, g.actor)} はベットを受けているのでチェックできません`); return; }
+    if (t === 'call' && g.toCall === 0) t = 'check';
+    if (t === 'fold' || t === 'check' || t === 'call' || t === 'allin') { push(t); return; }
+    // ベット・レイズ額
+    const cap = g.bet[g.actor] + g.stack[g.actor];
+    let x;
+    if (c.num != null) x = c.num;
+    else if (c.mult != null) x = r((g.maxBet || 1) * c.mult);
+    else if (c.frac != null) x = g.maxBet > 0 && c.frac === 1 ? r(g.pot + g.toCall + g.maxBet) : r(g.pot * c.frac);
+    else if (g.street === 'pre') x = g.maxBet <= 1 ? (meta[g.actor].pos === 'SB' ? 3 : 2.5) : r(g.maxBet * 3);
+    else x = g.maxBet > 0 ? r(g.maxBet * 3) : r(g.pot * (t === 'cb' ? 1 / 3 : .5));
+    if (x >= cap) { push('allin'); return; }
+    if (x <= g.maxBet) { ng.push(`${fbb(x)}bb は今のベット（${fbb(g.maxBet)}bb）より小さいのでレイズになりません`); return; }
+    push(g.street === 'pre' || g.maxBet > 0 ? 'raise' : 'bet', x);
+  };
+  let heroMode = !actions.length;
+  for (let k = 0; k < cmds.length; k++) {
+    const c = cmds[k];
+    if (c.k === 'hero') { heroMode = true; continue; }
+    if (c.k === 'card') {
+      const used = usedSet();
+      if (used.has(c.c)) { ng.push(`${cardTxt(c.c)} はもう使われています`); continue; }
+      const hh = players[heroIdx];
+      if (heroMode && hh.includes(null)) { hh[hh.indexOf(null)] = c.c; log.push(`自分のハンド：${cardTxt(c.c)}`); continue; }
+      const j = board.indexOf(null);
+      if (j < 0) { ng.push(`${cardTxt(c.c)}：ボードがいっぱいです`); continue; }
+      board[j] = c.c; log.push(`${j < 3 ? 'フロップ' : j === 3 ? 'ターン' : 'リバー'}：${cardTxt(c.c)}`);
+      continue;
+    }
+    heroMode = false;
+    if (c.k === 'street') {
+      // 先のストリートの話になったら、ベットのないストリートはチェックで進める
+      let g = pg(), stop = false;
+      for (let n = 0; n < 30 && g.state === 'act' && SI(g.street) < SI(c.st); n++) {
+        if (g.toCall > 0 || g.street === 'pre') {
+          ng.push(`${STREET_JP[g.street]}のアクションがまだ途中です（${posName(meta, g.actor)} の番）。ここで止めました`);
+          stop = true; break;
+        }
+        push('check', null, true); g = pg();
+      }
+      if (stop) break;
+      continue;
+    }
+    if (c.k === 'vs') {
+      const A = posIdx(c.a), B = posIdx(c.b);
+      if (A < 0 || B < 0) { ng.push(`${A < 0 ? c.a : c.b} はこのテーブルにいません`); continue; }
+      const g = pg();
+      if (g.state !== 'act' || g.street !== 'pre') { ng.push(`「${c.a} vs ${c.b}」はプリフロップの最初に入れてください`); continue; }
+      if (!skipTo(A)) { ng.push(`${c.a} の番にできませんでした`); continue; }
+      const n1 = cmds[k + 1];
+      if (n1 && n1.k === 'act' && ['open', 'raise'].includes(n1.t) && (n1.pos == null || n1.pos === c.a)) { doAct(n1, A); k++; }
+      else doAct({ t: 'open' }, A);
+      if (!skipTo(B)) { ng.push(`${c.b} の番にできませんでした`); continue; }
+      const n2 = cmds[k + 1];
+      const bActs = n2 && n2.k === 'act' && (n2.pos == null || n2.pos === c.b) && ['raise', 'call', 'fold', 'allin', 'open'].includes(n2.t);
+      if (!bActs) push('call');
+      continue;
+    }
+    if (c.k === 'act') doAct(c);
+  }
+  // 次に必要なボードを選択状態に
+  const g = pg(), need = g.state === 'act' ? BOARD_N[g.street] : g.state === 'over' ? 0 : 5;
+  const j = board.findIndex((x, k) => k < need && x == null);
+  if (j >= 0) { active = { t: 'b', j }; setPickerCollapsed(false); }
+  else if (players[heroIdx].every(x => x != null)) { active = null; setPickerCollapsed(true); }
+  editAi = -1;
+  changed();
+  showVoiceLog(log, ng);
+  $('vUndo').hidden = false;
+}
+function showVoiceLog(log, ng) {
+  $('vLog').innerHTML = (log.length ? '✓ ' + log.map(esc).join('<br>✓ ') : '')
+    + (ng.length ? (log.length ? '<br>' : '') + ng.map(x => `<span class="ng">⚠ ${esc(x)}</span>`).join('<br>') : '');
+}
+$('vApply').onclick = () => { const t = $('vText').value.trim(); if (!t) return; applyVoice(t); $('vText').value = ''; };
+$('vUndo').onclick = () => {
+  if (!voiceUndo) return;
+  ({ actions, board } = voiceUndo); players = voiceUndo.players;
+  voiceUndo = null; $('vUndo').hidden = true; $('vLog').textContent = '反映を取り消しました';
+  editAi = -1; changed();
+};
+$('vText').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('vApply').click(); } };
+// 音声入力（対応ブラウザのみ。非対応ならキーボードのマイクで話してもOK）
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let speech = null;
+$('vMic').onclick = () => {
+  if (!SpeechRec) { $('vLog').textContent = 'このブラウザは音声入力ボタンに対応していません。入力欄をタップして、キーボードのマイクボタンで話してください。'; $('vText').focus(); return; }
+  if (speech) { speech.stop(); return; }
+  speech = new SpeechRec();
+  speech.lang = 'ja-JP'; speech.interimResults = true; speech.continuous = true;
+  const base = $('vText').value ? $('vText').value + ' ' : '';
+  speech.onresult = e => { let s = ''; for (let i = 0; i < e.results.length; i++) s += e.results[i][0].transcript; $('vText').value = base + s; };
+  speech.onerror = e => { $('vLog').textContent = '音声入力できませんでした（' + e.error + '）。キーボードのマイクボタンでも話せます。'; };
+  speech.onend = () => { speech = null; $('vMic').classList.remove('rec'); $('vMic').textContent = '🎤'; };
+  try { speech.start(); $('vMic').classList.add('rec'); $('vMic').textContent = '■'; $('vLog').textContent = '聞き取り中…話し終わったら ■ を押して「入力に反映」'; }
+  catch (err) { speech = null; $('vLog').textContent = '音声入力を開始できませんでした: ' + err.message; }
+};
 
 // ===== ハンドメモ（保存） =====
 const MEMO_KEY = 'holdem-equity-memos-v1';
@@ -1201,7 +1851,7 @@ function collectMemo() {
     date: old ? old.date : new Date().toISOString(),
     updated: new Date().toISOString(),
     title: $('mTitle').value.trim(),
-    ante: h.ante, hero: h.hero, players: h.players, board: h.board,
+    ante: h.ante, game: h.game, hero: h.hero, players: h.players, board: h.board,
     actions: actions.map(a => ({ st: a.st, p: a.p, t: a.t, amt: a.amt || '', note: (a.note || '').trim() })),
     note: $('mNote').value.trim(),
     eq: lastEq ? [...lastEq] : (old && JSON.stringify(old.players) === JSON.stringify(h.players) && JSON.stringify(old.board) === JSON.stringify(h.board) ? old.eq : null),
@@ -1212,7 +1862,7 @@ function collectMemo() {
 function memoText(m) {
   const h = normHand(m), ps = h.players, sim = simulate(h);
   const L = [fmtDate(m.date) + (m.title ? '  ' + m.title : '')];
-  if (numOr(h.ante, 0) > 0) L.push(`BBアンティ: ${h.ante}bb`);
+  L.push(h.game === 'mtt' ? `トーナメント（BBアンティ ${numOr(h.ante, 0)}bb）` : 'キャッシュゲーム');
   ps.forEach((p, i) => {
     let s = `${seatName(ps, i)} (${p.stack !== '' ? p.stack + 'bb' : 'スタック不明'})${i === h.hero ? ' [自分]' : ''}: ${p.cards.map(cardTxt).join(' ')}`;
     if (m.eq) s += `  エクイティ ${(m.eq[i] * 100).toFixed(1)}%`;
@@ -1354,13 +2004,55 @@ function renderMemos() {
         return `<span style="color:${PCOLORS[i % PCOLORS.length]}">${esc(tags)}</span>${i === h.hero ? '<span class="unit">(自分)</span>' : ''} ${p.cards.map(cardHtml).join('')}${net}`;
       }).join('<br>') + `<br><span class="unit">ボード</span> ${board5Html(h.board)}　<span class="unit">アクション ${h.actions.length}件</span>`;
       text = memoText(m);
-      btnDefs = [['▶ リプレイ', () => openReplay(h, m.title || fmtDate(m.date)), 'primary'], ['✎ 編集', () => openMemo(m)], ['コピー', () => copyText(text)], ['削除', del, 'danger']];
+      btnDefs = [['▶ リプレイ', () => openReplay(h, m.title || fmtDate(m.date)), 'primary'], ['🎬 動画', () => exportVideo(h, m.title || fmtDate(m.date))], ['✎ 編集', () => openMemo(m)], ['コピー', () => copyText(text)], ['削除', del, 'danger']];
     }
+    if (!isEq) {
+      // 一覧は「自分のハンド｜ポジション・相手・ボード｜収支」の1行。タップで詳細
+      const h = normHand(m), ps = h.players, sim = simulate(h), last = sim.ev[sim.ev.length - 1];
+      const hero = h.hero < ps.length ? h.hero : 0;
+      const opp = [...new Set(h.actions.filter(a => a.t !== 'fold' && a.p !== hero).map(a => a.p))];
+      const vs = posName(ps, hero) + (opp.length ? ' vs ' + opp.map(i => posName(ps, i)).join('・') : '');
+      const net = last.net ? last.net[hero] : null;
+      const potBB = last.potWon != null ? last.potWon : null;
+      div.className += ' hh-item';
+      div.innerHTML = `
+        <div class="hrow">
+          <div class="hc">${ps[hero].cards.map(c => mcHtml(c, false)).join('')}</div>
+          <div class="hm"><b>${esc(vs)}</b><span>${markTerms(m.title || '(タイトルなし)', terms)}</span>
+            <span>${fmtDate(m.date)} ・ ${h.game === 'mtt' ? 'MTT' : 'CASH'} ・ ${ps.length}人</span></div>
+          <div class="hr ${net > 0 ? 'win' : net < 0 ? 'lose' : ''}">${net == null ? '<small>結果なし</small>' : (net > 0 ? '+' : '') + fbb(net) + '<small>bb</small>'}
+            <div class="hb">${h.board.filter(c => c != null).map(c => mcHtml(c, true)).join('')}</div></div>
+        </div>
+        <div class="hdet" hidden><div class="dt"></div><div class="row" style="margin-top:10px;gap:6px"></div></div>`;
+      const det = div.querySelector('.hdet');
+      div.querySelector('.hrow').onclick = () => {
+        det.hidden = !det.hidden;
+        const dt = det.querySelector('.dt');
+        if (!det.hidden && !dt.childElementCount) {
+          dt.appendChild(buildTimeline(h));
+          if (potBB != null) dt.appendChild(mk('div', 'tl-note', `最終ポット ${fbb(potBB)}bb`));
+          if (m.note) { const n = mk('div', 'tl-note', 'メモ：' + m.note); n.style.marginTop = '6px'; dt.appendChild(n); }
+        }
+      };
+      const btns = det.lastElementChild;
+      btnDefs.forEach(([label, fn, cls]) => { const x = mk('button', cls || '', label); x.onclick = fn; btns.appendChild(x); });
+      box.appendChild(div);
+      return;
+    }
+    const gTag = '';
     div.innerHTML = `
-      <div class="memo-head"><span class="memo-title"><span class="tag ${isEq ? 'tag-eq' : ''}">${isEq ? 'EQUITY' : 'HAND'}</span>${markTerms(m.title || '(タイトルなし)', terms)}</span><span>${fmtDate(m.date)}</span></div>
+      <div class="memo-head"><span class="memo-title"><span class="tag ${isEq ? 'tag-eq' : ''}">${isEq ? 'EQUITY' : 'HAND'}</span>${gTag}${markTerms(m.title || '(タイトルなし)', terms)}</span><span>${fmtDate(m.date)}</span></div>
       <div class="memo-sum">${sum}</div>
-      <details><summary>${isEq ? '詳細を表示' : 'ハンドヒストリーを表示'}</summary><pre>${esc(text)}</pre></details>
+      <details><summary>${isEq ? '詳細を表示' : 'ハンドヒストリーを表示'}</summary><div class="dt">${isEq ? `<pre>${esc(text)}</pre>` : ''}</div></details>
       <div class="row" style="margin-top:6px;gap:6px"></div>`;
+    if (!isEq) {
+      const dt = div.querySelector('.dt'), h = normHand(m);
+      div.querySelector('details').addEventListener('toggle', () => {
+        if (dt.childElementCount) return;
+        dt.appendChild(buildTimeline(h));
+        if (m.note) { const n = mk('div', 'tl-note', 'メモ：' + m.note); n.style.marginTop = '6px'; dt.appendChild(n); }
+      });
+    }
     const btns = div.lastElementChild;
     btnDefs.forEach(([label, fn, cls]) => { const x = mk('button', cls || '', label); x.onclick = fn; btns.appendChild(x); });
     box.appendChild(div);
@@ -1380,7 +2072,8 @@ function openMemo(m) {
   board = h.board;
   actions = h.actions.map(a => ({ ...a }));
   heroIdx = h.hero < players.length ? h.hero : 0;
-  $('mTitle').value = m.title || ''; $('mAnte').value = h.ante;
+  $('mTitle').value = m.title || ''; setGame(h.game, h.ante);
+  editAi = -1; padNote = ''; detailIdx = -1;
   let note = m.note || '';
   if (m.act) { // 旧形式（ストリートごとの自由記述）はメモ欄へ移す
     const old = STREET_KEYS.filter(k => m.act[k]).map(k => `${STREET_JP[k]}: ${m.act[k]}`).join('\n');
@@ -1439,8 +2132,8 @@ $('histSearchClear').onclick = () => { $('histSearch').value = ''; histQuery = '
 $('histFilter').onclick = e => { const f = e.target.dataset && e.target.dataset.f; if (f) { histFilter = f; renderMemos(); } };
 
 function clearMemoInputs() {
-  $('mTitle').value = ''; $('mAnte').value = ''; $('mNote').value = '';
-  actions = []; currentId = null;
+  $('mTitle').value = ''; $('mNote').value = '';
+  actions = []; currentId = null; editAi = -1; padNote = '';
   renderActions(); renderMemos();
 }
 
@@ -1696,6 +2389,265 @@ document.addEventListener('keydown', e => {
   else if (e.key === ' ') { e.preventDefault(); rpPlay(!RP.playing); }
 });
 
+// ===== リプレイを動画で保存（X などで共有できる MP4） =====
+const VW = 720, VH = 1280;
+const V_SERIF = '"Meiryo UI",Meiryo,"Hiragino Sans",sans-serif';
+const V_SANS = '"Meiryo UI",Meiryo,"Hiragino Sans","Yu Gothic UI",sans-serif';
+const V_SUIT = ['#16161a', '#c8102e', '#1b5fc9', '#17803a'];
+function vRR(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function vText(ctx, s, x, y, font, color, align = 'center') {
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function vFit(ctx, s, maxW, size, weight, family) {
+  let f = size; ctx.font = `${weight} ${f}px ${family}`;
+  while (f > 14 && ctx.measureText(s).width > maxW) { f -= 2; ctx.font = `${weight} ${f}px ${family}`; }
+  if (ctx.measureText(s).width > maxW) { while (s.length > 1 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1); s += '…'; }
+  return { s, font: ctx.font };
+}
+function vWrap(ctx, text, maxW, maxLines) {
+  const lines = []; let cur = '', cut = false;
+  for (const ch of text.replace(/\s*\n\s*/g, ' ')) {
+    if (ctx.measureText(cur + ch).width > maxW) { lines.push(cur); cur = ch; if (lines.length === maxLines) { cut = true; break; } }
+    else cur += ch;
+  }
+  if (!cut && cur) lines.push(cur);
+  if (cut) lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…';
+  return lines;
+}
+// カード（x, y は中心）
+function vCard(ctx, c, x, y, w, h, opt = {}) {
+  ctx.save();
+  ctx.translate(x, y); if (opt.sx != null) ctx.scale(opt.sx, 1);
+  ctx.globalAlpha *= opt.a ?? 1;
+  ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+  vRR(ctx, -w / 2, -h / 2, w, h, w * .12);
+  if (c == null) {
+    const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#22201a'); g.addColorStop(1, '#121216');
+    ctx.fillStyle = g; ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = '#c9a45c'; ctx.lineWidth = 2; ctx.stroke();
+    vRR(ctx, -w / 2 + 5, -h / 2 + 5, w - 10, h - 10, w * .08); ctx.strokeStyle = 'rgba(201,164,92,.45)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, w * .17, 0, Math.PI * 2); ctx.fillStyle = '#c9a45c'; ctx.fill();
+  } else {
+    const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#efe9dc');
+    ctx.fillStyle = g; ctx.fill(); ctx.shadowColor = 'transparent';
+    const col = V_SUIT[suitOf(c)];
+    vText(ctx, RANKS[rankOf(c)] === 'T' ? '10' : RANKS[rankOf(c)], 0, -h * .14, `800 ${Math.round(h * .4)}px ${V_SANS}`, col);
+    vText(ctx, SUIT_SYM[suitOf(c)], 0, h * .25, `${Math.round(h * .34)}px ${V_SANS}`, col);
+  }
+  ctx.restore();
+}
+
+function drawVideoFrame(ctx, S) {
+  const { h, ev, i, t, title, showAll } = S, e = ev[i], prev = ev[i - 1], ps = h.players, n = ps.length;
+  // 背景
+  ctx.fillStyle = '#07080b'; ctx.fillRect(0, 0, VW, VH);
+  let g = ctx.createRadialGradient(VW / 2, 0, 0, VW / 2, 0, 700); g.addColorStop(0, 'rgba(212,175,98,.22)'); g.addColorStop(1, 'rgba(212,175,98,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+  // ヘッダー
+  ctx.letterSpacing = '6px';
+  vText(ctx, 'SUPER HIGH ROLLER · HAND LAB', VW / 2, 58, `600 17px ${V_SANS}`, '#d4af62');
+  ctx.letterSpacing = '0px';
+  const tf = vFit(ctx, title || 'Hand Replay', 640, 46, 700, V_SERIF);
+  const tg = ctx.createLinearGradient(0, 90, 0, 140); tg.addColorStop(0, '#fff3cf'); tg.addColorStop(.5, '#e7c77c'); tg.addColorStop(1, '#b38b43');
+  ctx.font = tf.font; ctx.fillStyle = tg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(tf.s, VW / 2, 112);
+  const sub = `${n}-MAX ・ ` + (h.game === 'mtt' ? `TOURNAMENT ・ ANTE ${fbb(numOr(h.ante, 0))}BB` : 'CASH GAME');
+  ctx.letterSpacing = '3px'; vText(ctx, sub, VW / 2, 156, `500 18px ${V_SANS}`, '#9b9482'); ctx.letterSpacing = '0px';
+
+  // テーブル
+  const cx = VW / 2, cy = 640, frx = 262, fry = 372;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+  ctx.beginPath(); ctx.ellipse(cx, cy, frx + 16, fry + 16, 0, 0, Math.PI * 2); ctx.fillStyle = '#121216'; ctx.fill();
+  ctx.restore();
+  ctx.beginPath(); ctx.ellipse(cx, cy, frx + 16, fry + 16, 0, 0, Math.PI * 2); ctx.strokeStyle = '#c9a45c'; ctx.lineWidth = 3; ctx.stroke();
+  g = ctx.createRadialGradient(cx, cy - 60, 20, cx, cy, fry);
+  g.addColorStop(0, '#1d4a7d'); g.addColorStop(.5, '#10305a'); g.addColorStop(1, '#071630');
+  ctx.beginPath(); ctx.ellipse(cx, cy, frx, fry, 0, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = 'rgba(201,164,92,.6)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(cx, cy, frx * .86, fry * .88, 0, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(201,164,92,.2)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.letterSpacing = '10px'; vText(ctx, 'HIGH ROLLER', cx, cy - 215, `600 24px ${V_SERIF}`, 'rgba(231,199,124,.22)'); ctx.letterSpacing = '0px';
+
+  // 中央：ストリート・ポット・ボード・アクション
+  const stLabel = e.kind === 'showdown' || e.kind === 'end' ? 'SHOWDOWN' : e.kind === 'result' ? 'RESULT' : STREET_EN[e.street];
+  ctx.letterSpacing = '8px'; vText(ctx, stLabel, cx, cy - 118, `700 19px ${V_SANS}`, '#f3dc9a'); ctx.letterSpacing = '0px';
+  vText(ctx, 'POT ' + fbb(e.potWon != null ? e.potWon : e.pot + sum(e.bet)) + ' BB', cx, cy - 76, `700 42px ${V_SERIF}`, '#ffffff');
+  const prevN = prev ? prev.boardN : 0, cw = 70, ch = 98, gap = 8;
+  for (let j = 0; j < 5; j++) {
+    const x = cx - 2 * (cw + gap) + j * (cw + gap), y = cy + 16;
+    if (j < e.boardN) {
+      const p = j >= prevN ? Math.min(1, Math.max(0, (t - (j - prevN) * 120) / 380)) : 1;
+      vCard(ctx, h.board[j], x, y + (1 - p) * -18, cw, ch, { a: p, sx: Math.max(.05, p) });
+    } else {
+      vRR(ctx, x - cw / 2, y - ch / 2, cw, ch, 8); ctx.strokeStyle = 'rgba(201,164,92,.18)'; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+  }
+  const act = e.text || (e.kind === 'deal' ? STREET_EN[e.street] : '');
+  if (act) { const af = vFit(ctx, act, 470, 28, 800, V_SANS); vText(ctx, af.s, cx, cy + 102, af.font, '#f3dc9a'); }
+
+  // 席（自分が一番下）
+  const order = seatOrder(ps), hk = Math.max(0, order.indexOf(h.hero));
+  const rot = order.slice(hk).concat(order.slice(0, hk));
+  const seats = rot.map((pi, k) => {
+    const ang = (90 + k * 360 / n) * Math.PI / 180;
+    return { pi, cxn: Math.cos(ang), cyn: Math.sin(ang), x: Math.min(642, Math.max(78, cx + 292 * Math.cos(ang))), y: cy + 400 * Math.sin(ang) };
+  });
+  // ベット額のチップ
+  seats.forEach(({ pi, cxn, cyn }) => {
+    if (!(e.bet[pi] > 0)) return;
+    const x = cx + 175 * cxn, y = cy + 250 * cyn;
+    const s = e.actor === pi ? Math.min(1, .3 + t / 300 * .7) : 1;
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    const label = fbb(e.bet[pi]);
+    ctx.font = `800 21px ${V_SANS}`; const tw = ctx.measureText(label).width;
+    vRR(ctx, -16, -16, tw + 46, 32, 16); ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fill(); ctx.strokeStyle = 'rgba(201,164,92,.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fillStyle = '#e7c77c'; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, Math.PI * 2); ctx.fillStyle = '#111'; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fillStyle = '#e7c77c'; ctx.fill();
+    vText(ctx, label, 20, 1, `800 21px ${V_SANS}`, '#ffffff', 'left');
+    ctx.restore();
+  });
+  seats.forEach(({ pi, cyn, x, y }) => {
+    ctx.save();
+    if (e.folded[pi]) ctx.globalAlpha = .32;
+    const top = cyn < -0.2, bw = 160, bh = e.net ? 94 : 70;
+    const boxY = top ? y - 12 : y + 30, cardY = top ? boxY + bh / 2 + 38 : y - 42;
+    const show = pi === h.hero || showAll || (e.reveal && !e.folded[pi]);
+    ps[pi].cards.forEach((c, j) => vCard(ctx, show ? c : null, x + (j ? 26 : -26), cardY, 48, 68));
+    // 名前・スタック
+    const isActor = e.actor === pi;
+    ctx.save();
+    if (isActor) { ctx.shadowColor = 'rgba(243,220,154,.8)'; ctx.shadowBlur = 24; }
+    vRR(ctx, x - bw / 2, boxY - bh / 2, bw, bh, 12);
+    const bg = ctx.createLinearGradient(0, boxY - bh / 2, 0, boxY + bh / 2); bg.addColorStop(0, 'rgba(24,24,30,.97)'); bg.addColorStop(1, 'rgba(8,8,11,.97)');
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.restore();
+    vRR(ctx, x - bw / 2, boxY - bh / 2, bw, bh, 12);
+    ctx.strokeStyle = isActor ? '#f3dc9a' : pi === h.hero ? '#8fc3e8' : 'rgba(201,164,92,.6)'; ctx.lineWidth = isActor ? 3 : 1.5; ctx.stroke();
+    const nf = vFit(ctx, seatName(ps, pi), bw - 14, 17, 600, V_SANS);
+    vText(ctx, nf.s, x, boxY - bh / 2 + 19, nf.font, '#d9cfb6');
+    vText(ctx, fbb(e.stack[pi]) + ' BB', x, boxY - bh / 2 + 47, `700 27px ${V_SERIF}`, '#f3dc9a');
+    if (e.net) {
+      const v = e.net[pi];
+      const rf = vFit(ctx, (v > 0 ? '+' : '') + fbb(v) + (e.hands && e.hands[pi] ? ' ' + e.hands[pi] : ''), bw - 10, 17, 800, V_SANS);
+      vText(ctx, rf.s, x, boxY - bh / 2 + 76, rf.font, v > 0 ? '#7ee2a8' : v < 0 ? '#ff8a8a' : '#9b9482');
+    }
+    // ディーラーボタン
+    if (ps[pi].pos === 'BTN') {
+      const dx = x + bw / 2 - 2, dy = boxY - bh / 2 + 2;
+      ctx.beginPath(); ctx.arc(dx, dy, 13, 0, Math.PI * 2); ctx.fillStyle = '#f1ede3'; ctx.fill(); ctx.strokeStyle = '#c9a45c'; ctx.lineWidth = 1.5; ctx.stroke();
+      vText(ctx, 'D', dx, dy + 1, `800 14px ${V_SANS}`, '#111');
+    }
+    ctx.restore();
+  });
+
+  // 思考メモ
+  let j = i; while (j >= 0 && !ev[j].note) j--;
+  if (j >= 0) {
+    const y0 = 1112;
+    ctx.save(); ctx.globalAlpha = j === i ? 1 : .55;
+    vRR(ctx, 40, y0, VW - 80, 108, 14); ctx.fillStyle = 'rgba(20,22,28,.95)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(42,42,49,1)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#d4af62'; ctx.fillRect(40, y0 + 10, 4, 88);
+    vText(ctx, `思考メモ（${seatName(ps, ev[j].actor)}）`, 62, y0 + 22, `600 16px ${V_SANS}`, '#d4af62', 'left');
+    ctx.font = `500 22px ${V_SANS}`;
+    vWrap(ctx, ev[j].note, VW - 130, 2).forEach((ln, k) => vText(ctx, ln, 62, y0 + 54 + k * 32, `500 22px ${V_SANS}`, '#ede7d7', 'left'));
+    ctx.restore();
+  }
+  // 進行バー
+  const prog = (i + Math.min(1, t / 1200)) / ev.length;
+  vRR(ctx, 60, 1244, VW - 120, 5, 2.5); ctx.fillStyle = '#1a1b20'; ctx.fill();
+  vRR(ctx, 60, 1244, (VW - 120) * Math.min(1, prog), 5, 2.5); ctx.fillStyle = '#d4af62'; ctx.fill();
+}
+
+function videoMime() {
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return null;
+  return ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+    .find(t => { try { return MediaRecorder.isTypeSupported(t); } catch { return false; } }) || null;
+}
+let vidJob = null;
+function closeVideo() {
+  if (vidJob) vidJob.cancel = true;
+  const v = $('vidStage').querySelector('video'); if (v && v.src) URL.revokeObjectURL(v.src);
+  $('vidStage').innerHTML = ''; $('vid').hidden = true;
+}
+async function exportVideo(h, title) {
+  const mime = videoMime();
+  if (!mime) { alert('このブラウザは動画の書き出しに対応していません。iPhone の Safari か、最新の Chrome で開いてください。'); return; }
+  if (RP && RP.playing) rpPlay(false);
+  const ev = simulate(h).ev;
+  const showAll = !$('rp').hidden && $('rpShowAll').checked;
+  const canvas = document.createElement('canvas'); canvas.width = VW; canvas.height = VH;
+  const ctx = canvas.getContext('2d');
+  $('vidStage').innerHTML = ''; $('vidStage').appendChild(canvas);
+  $('vidHead').textContent = '動画を作成中…';
+  $('vidMsg').textContent = '再生しながら録画しています。画面を閉じずにお待ちください。';
+  $('vidProg').style.width = '0';
+  const btns = $('vidBtns'); btns.innerHTML = '';
+  const cancel = mk('button', '', 'キャンセル'); cancel.onclick = closeVideo; btns.appendChild(cancel);
+  $('vid').hidden = false;
+
+  // 1コマごとの表示時間（リプレイの1倍速と同じ）
+  const durs = ev.map((e, k) => (k === 0 ? 1200 : 0) + (k === ev.length - 1 ? 3000 : e.note ? 3000 : e.kind === 'deal' ? 1500 : 1200));
+  const starts = []; durs.reduce((a, d, k) => (starts[k] = a, a + d), 0);
+  const total = starts[starts.length - 1] + durs[durs.length - 1];
+  const S = { h, ev, i: 0, t: 0, title, showAll };
+  drawVideoFrame(ctx, S);
+
+  const job = vidJob = { cancel: false };
+  const stream = canvas.captureStream(30);
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => rec.onstop = r);
+  rec.start(500);
+  const t0 = performance.now();
+  await new Promise(res => {
+    const iv = setInterval(() => {
+      const el = performance.now() - t0;
+      if (job.cancel || el >= total) { clearInterval(iv); res(); return; }
+      let k = S.i; while (k < ev.length - 1 && starts[k + 1] <= el) k++;
+      S.i = k; S.t = Math.max(0, el - starts[k] - (k === 0 ? 1200 : 0));
+      drawVideoFrame(ctx, S);
+      $('vidProg').style.width = (el / total * 100) + '%';
+      $('vidHead').textContent = `動画を作成中… ${Math.ceil((total - el) / 1000)}秒`;
+    }, 1000 / 30);
+  });
+  rec.stop(); stream.getTracks().forEach(tr => tr.stop());
+  await stopped;
+  if (job.cancel) return;
+  vidJob = null;
+
+  const type = mime.split(';')[0], ext = type === 'video/mp4' ? 'mp4' : 'webm';
+  const blob = new Blob(chunks, { type });
+  const d = new Date(), p2 = x => String(x).padStart(2, '0');
+  const name = `hand-${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}.${ext}`;
+  const file = new File([blob], name, { type });
+  const url = URL.createObjectURL(blob);
+  const video = mk('video'); video.src = url; video.controls = true; video.playsInline = true; video.muted = true; video.loop = true;
+  $('vidStage').innerHTML = ''; $('vidStage').appendChild(video);
+  video.play().catch(() => {});
+  $('vidProg').style.width = '100%';
+  $('vidHead').textContent = '動画ができました';
+  $('vidMsg').textContent = ext === 'mp4'
+    ? `${name}（${(blob.size / 1048576).toFixed(1)}MB・${Math.round(total / 1000)}秒）`
+    : `${name}：このブラウザでは WebM 形式になりました。X に投稿するには iPhone の Safari か最新の Chrome で作り直すと MP4 になります。`;
+  btns.innerHTML = '';
+  const canShare = navigator.canShare && navigator.canShare({ files: [file] });
+  if (canShare) {
+    const sh = mk('button', 'primary', '共有（X・写真に保存）');
+    sh.onclick = () => navigator.share({ files: [file], title: title || 'Hand Replay' }).catch(err => { if (err.name !== 'AbortError') alert('共有できませんでした: ' + err.message); });
+    btns.appendChild(sh);
+  }
+  const dl = mk('button', canShare ? '' : 'primary', 'ダウンロード');
+  dl.onclick = () => { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
+  const cl = mk('button', '', '閉じる'); cl.onclick = closeVideo;
+  btns.append(dl, cl);
+}
+$('rpVideo').onclick = () => { if (RP) exportVideo(RP.h, $('rpTitle').textContent); };
+
 // ===== テーブル設定 =====
 const TABLE_KEY = 'holdem-table-setup-v1';
 const TABLE_POS = {
@@ -1708,13 +2660,14 @@ const TABLE_POS = {
   8: ['UTG', 'UTG+1', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'],
   9: ['UTG', 'UTG+1', 'UTG+2', 'LJ', 'HJ', 'CO', 'BTN', 'SB', 'BB'],
 };
-let su = { n: 6, hero: 'BTN', stack: '100', ante: '' };
+let su = { n: 6, hero: 'BTN', stack: '100', ante: '', game: '' };
 function loadSetup() { try { return JSON.parse(localStorage.getItem(TABLE_KEY)); } catch { return null; } }
 
 function openSetup() {
   const saved = loadSetup();
   if (saved) su = { ...su, ...saved };
-  $('suStack').value = su.stack; $('suAnte').value = su.ante;
+  if (!su.game) su.game = numOr(su.ante, 0) > 0 ? 'mtt' : 'cash';
+  $('suStack').value = su.stack; $('suAnte').value = su.game === 'mtt' ? (su.ante || '1') : '';
   drawSetup();
   $('setup').hidden = false;
 }
@@ -1744,14 +2697,23 @@ function drawSetup() {
     t.appendChild(s);
   });
   $('suFeltText').textContent = `${su.n}-MAX ／ 自分 ${su.hero}`;
+  $('suGame').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.g === su.game));
+  $('suAnteBox').style.visibility = su.game === 'mtt' ? '' : 'hidden';
 }
+// キャッシュ＝アンティなし、トーナメント＝BBアンティ 1bb を自動で入れる
+$('suGame').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  su.game = b.dataset.g;
+  $('suAnte').value = su.game === 'mtt' ? ($('suAnte').value || '1') : '';
+  drawSetup();
+};
 
 $('openSetup').onclick = openSetup;
 $('suCancel').onclick = closeSetup;
 $('setup').onclick = e => { if (e.target === $('setup')) closeSetup(); };
 $('suApply').onclick = () => {
   su.stack = $('suStack').value.trim();
-  su.ante = $('suAnte').value.trim();
+  su.ante = su.game === 'mtt' ? ($('suAnte').value.trim() || '1') : '';
   if (mode !== 'hh') { switchTab('hh'); }
   const dirty = players.some(h => h.some(c => c != null)) || board.some(c => c != null) || actions.length > 0;
   if (dirty && !confirm('入力中のカード・ボード・アクションはリセットされます。よろしいですか？')) return;
@@ -1768,8 +2730,9 @@ function applySetup(s) {
   meta = pos.map(p => ({ pos: p, stack: s.stack || '', name: '' }));
   heroIdx = Math.max(0, pos.indexOf(s.hero));
   board = [null, null, null, null, null];
-  actions = [];
-  $('mAnte').value = s.ante || ''; $('mTitle').value = ''; $('mNote').value = '';
+  actions = []; editAi = -1; padNote = ''; detailIdx = -1;
+  setGame(s.game || (numOr(s.ante, 0) > 0 ? 'mtt' : 'cash'), s.ante);
+  $('mTitle').value = ''; $('mNote').value = '';
   currentId = null;
   active = { t: 'p', i: heroIdx, j: 0 };
 }
@@ -1809,6 +2772,7 @@ function switchTab(m) {
 $('tabbar').onclick = e => { const b = e.target.closest('button'); if (b) switchTab(b.dataset.tab); };
 new ResizeObserver(() => document.documentElement.style.setProperty('--tabH', $('tabbar').offsetHeight + 'px')).observe($('tabbar'));
 
+setGame('cash', '');
 changed();
 renderMemos();
 // 前回開いていたタブに戻す
